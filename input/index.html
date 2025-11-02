@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input</title>
+</head>
+
+<body>
+    <h2>Form Input</h2>
+    <form action="input.php" onsubmit="return validateForm()" method="post">
+        <label for=" kecamatan">kecamatan</label><br>
+        <input type="text" name="kecamatan" id="kec" value=""><br><br>
+
+        <label for="longitude">longitude</label><br>
+        <input type="text" name="longitude" id="long" value=""><br><br>
+
+        <label for="latitude">latitude</label><br>
+        <input type="text" name="latitude" id="lat" value=""><br><br>
+
+        <label for="luas">luas</label><br>
+        <input type="text" name="luas" id="luas" value=""><br><br>
+
+        <label for="jumlah_penduduk">jumlah penduduk</label><br>
+        <input type="text" name="jumlah_penduduk" id="jlh_Pddk" value=""><br><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    <p id="informasi"></p>
+
+    <script>
+        function validateForm() {
+            let kecamatan = document.getElementById("kec").value;
+            if (kecamatan == "") {
+                text = "Data kecamatan tidak boleh kosong";
+                // stop the form submission
+                event.preventDefault();
+                return false;
+            }
+            
+            let luas = document.getElementById("luas").value;
+            let text = "";
+            if (isNaN(luas) || luas < 1) {
+                text = "Data luas harus angka dan tidak boleh bernilai negatif";
+                // stop the form submission
+                event.preventDefault();
+            }
+            document.getElementById("informasi").innerHTML = text;
+        }
+    </script>
+</body>
+
+</html>
